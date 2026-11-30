@@ -76,6 +76,7 @@ export default function AdminProjectsPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (uploading) return;
     setSaving(true);
     setStatus(null);
     try {
@@ -176,6 +177,7 @@ export default function AdminProjectsPage() {
                       onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) handleImageUpload(file);
+                        e.target.value = "";
                       }}
                     />
                   </label>
@@ -283,7 +285,7 @@ export default function AdminProjectsPage() {
 
             <button
               type="submit"
-              disabled={saving}
+              disabled={saving || uploading}
               className="inline-flex items-center gap-2 rounded-lg bg-primary text-white px-5 py-2.5 text-sm font-medium hover:bg-primary-700 transition-colors disabled:opacity-60"
             >
               <Save className="w-4 h-4" />
